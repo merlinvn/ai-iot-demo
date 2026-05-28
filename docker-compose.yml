@@ -1,0 +1,40 @@
+services:
+  mqtt:
+    image: eclipse-mosquitto:2
+    container_name: iot-mqtt
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mqtt/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: iot-backend
+    ports:
+      - "3000:3000"
+    environment:
+      - MQTT_BROKER_URL=mqtt://mqtt:1883
+      - PORT=3000
+      - DB_PATH=/data/iot.db
+    volumes:
+      - iot-data:/data
+    depends_on:
+      - mqtt
+    restart: unless-stopped
+
+  web:
+    image: nginx:alpine
+    container_name: iot-web
+    ports:
+      - "8088:80"
+    volumes:
+      - ./web:/usr/share/nginx/html:ro
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  iot-data:

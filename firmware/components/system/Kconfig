@@ -1,0 +1,7 @@
+menu "System Component"
+
+    config SYSTEM_TASK_STACK_SIZE
+        int "System task stack size"
+        default 4096
+
+endmenu

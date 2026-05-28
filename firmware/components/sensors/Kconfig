@@ -1,0 +1,7 @@
+menu "Sensors Component"
+
+    config SENSOR_TASK_STACK_SIZE
+        int "Sensor task stack size"
+        default 4096
+
+endmenu

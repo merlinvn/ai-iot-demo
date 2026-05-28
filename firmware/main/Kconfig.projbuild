@@ -1,0 +1,27 @@
+menu "IoT Demo"
+
+    config DEVICE_ID
+        string "Device ID"
+        default "c6-001"
+
+    config WIFI_SSID
+        string "WiFi SSID"
+        default "MyWiFi"
+
+    config WIFI_PASSWORD
+        string "WiFi Password"
+        default "password"
+
+    config MQTT_BROKER_URL
+        string "MQTT Broker URL"
+        default "mqtt://192.168.4.1:1883"
+
+    config MQTT_PUBLISH_INTERVAL_MS
+        int "Telemetry publish interval (ms)"
+        default 5000
+
+    config LOG_LEVEL
+        int "Log level (0=DEBUG, 1=INFO, 2=WARN, 3=ERROR)"
+        default 1
+
+endmenu

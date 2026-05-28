@@ -1,0 +1,7 @@
+menu "MQTT Component"
+
+    config MQTT_TASK_STACK_SIZE
+        int "MQTT task stack size"
+        default 4096
+
+endmenu

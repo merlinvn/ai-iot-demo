@@ -1,0 +1,9 @@
+## IDF Component Manager Manifest File
+dependencies:
+  idf:
+    version: '>=4.1.0'
+  espressif/mqtt:
+    version: ^1.0.0
+  esp-idf-lib/dht: '*'
+  espressif/led_strip:
+    version: ^3.0.3

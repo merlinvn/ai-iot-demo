@@ -1,0 +1,7 @@
+menu "Telemetry Component"
+
+    config TELEMETRY_TASK_STACK_SIZE
+        int "Telemetry task stack size"
+        default 4096
+
+endmenu

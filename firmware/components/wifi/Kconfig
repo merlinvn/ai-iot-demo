@@ -1,0 +1,7 @@
+menu "WiFi Component"
+
+    config WIFI_TASK_STACK_SIZE
+        int "WiFi task stack size"
+        default 4096
+
+endmenu

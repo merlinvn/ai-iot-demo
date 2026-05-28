@@ -1,0 +1,25 @@
+# Build artifacts
+firmware/build/
+firmware/sdkconfig
+
+# ESP-IDF managed components
+firmware/managed_components/
+
+# Node modules
+backend/node_modules/
+
+# Database files (keep schema but not runtime data)
+backend/data/*.db
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+*.log
+
+# Editor
+.idea/
+.vscode/
+*.swp
